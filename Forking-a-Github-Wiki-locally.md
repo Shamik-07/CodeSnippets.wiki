@@ -10,6 +10,5 @@ There isn't a common way to fetch the Wiki from a forked repo but the workaround
 
 Above instructions are provided by [an user](https://stackoverflow.com/a/56480628)
 
-However, if one wants to clone a Wiki to local then one can do the following:
-The code below forks the Wiki from this repo.
+However, if one wants to clone a Wiki to local then one can do the following, the code below forks the Wiki from this repo:\
 `git clone https://github.com/shamik-biswas-rft/CodeSnippets.wiki.git`
