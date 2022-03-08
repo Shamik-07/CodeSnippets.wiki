@@ -7,13 +7,13 @@ Generating SSH key for @shamik-biswas-rft
 `ssh-keygen -t ed25519 -C shamik.biswas@refinitiv.com`\
 `eval "$(ssh-agent -s)"`\
 `exec ssh-agent bash`\
-`ssh-add ~/.ssh/id_ed25519`\
+`ssh-add ~/.ssh/id_ed25519`
 
 **Copy and paste the output of the below command in the ssh keys on Github**\
-`cat ~/.ssh/id_ed25519.pub`\
+`cat ~/.ssh/id_ed25519.pub`
 
 **Authenticate your ssh key**\
-`ssh -T git@github.com`\
+`ssh -T git@github.com`
 
 **Successful authentication**\
 `Hi shamik-biswas-rft! You've successfully authenticated, but GitHub does not provide shell access.`
