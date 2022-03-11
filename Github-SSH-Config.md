@@ -1,3 +1,5 @@
+# Github SSH Config
+
 [Generating and Adding a New SSH Key](https://docs.github.com/en/authentication/connecting-to-github-with-ssh/generating-a-new-ssh-key-and-adding-it-to-the-ssh-agent)
 
 The below instructions have been formulated for the above official Github docs.

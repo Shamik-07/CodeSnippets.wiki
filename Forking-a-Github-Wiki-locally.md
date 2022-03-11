@@ -1,3 +1,5 @@
+# Forking Github Wiki
+
 Source [Cloning a Wiki and adding it to the forked repo](https://stackoverflow.com/questions/7197937/on-github-can-i-fork-just-a-wiki)
 
 There isn't a common way to fetch the Wiki from a forked repo but the workaround suggested in the above link is the following:
