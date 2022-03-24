@@ -35,7 +35,7 @@ The WSL resources are restricted to *5GB* of memory and *5* processors
 * Restart WSL
 
 Upon successful configuration one can check the custom resources by typing `htop` and viewing the \# of processors and memory allocation. Below is an image of the same.\
-![WSLConfig](https://github.com/shamik-biswas-rft/CodeSnippets/blob/main/images/WSL_config_w_2p_4g.png)
+![WSLConfig](https://github.com/shamik-biswas-rft/CodeSnippets/blob/main/images/WSL_Config/WSL_config_w_2p_4g.png)
 
 * A basic example of the **.wslconfig** file limiting the WSL resources to *5GB* of memory and *5* processors is [here](https://github.com/shamik-biswas-rft/CodeSnippets/blob/main/.wslconfig)
 * For a more detailed configurability through **.wslconfig** refer [here](https://docs.microsoft.com/en-us/windows/wsl/wsl-config#configuration-setting-for-wslconfig)
