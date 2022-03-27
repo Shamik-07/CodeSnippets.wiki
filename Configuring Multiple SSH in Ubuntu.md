@@ -33,7 +33,7 @@ Normally if one would like to clone a repo, e.g. https://github.com/shamik-biswa
 However, since this is a work repo and not accessible through personal Github account, it would be
 * `git clone work-github:shamik-biswas-rft/CodeSnippets.git`
 
-Difference between both?\
+### Difference between both commands
 *git clone ~~git@github.com~~:shamik-biswas-rft/CodeSnippets.git*\
 *git clone **work-github**:shamik-biswas-rft/CodeSnippets.git*\
 The hostname **git@github.com** must be replaced by either of the hosts defined in the config file.
