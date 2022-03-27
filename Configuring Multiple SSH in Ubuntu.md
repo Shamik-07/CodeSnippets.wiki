@@ -10,18 +10,20 @@ The need of having multiple SSH keys arise, when you would want to use work repo
 * Create a `ssh config` file under the `~/.ssh` directory
     * `vim ~/.ssh/config` and the input the below lines
 ```vim
-# For personal profile
+<!-- For personal profile -->
 Host personal-github
     HostName github.com
     User git
     IdentityFile ~/.ssh/personal_id_ed25519
 
-# For work profile
+<!-- For work profile -->
 Host work-github
     HostName github.com
     User git
     IdentityFile ~/.ssh/work_id_ed25519
 ```
+An example of the ssh_config file can be found [here](https://github.com/shamik-biswas-rft/CodeSnippets/blob/main/ssh_config). Rename this file to `config` and replace the contents. 
+
 There are two parameters, which are configurable i.e. **Host & IdentityFile**. The first can be any string you choose, in my case it is **personal-github & work-github** and the second needs to be path to the Identityfile for the personal and work ssh ids. 
 
 ## Cloning with work ssh
