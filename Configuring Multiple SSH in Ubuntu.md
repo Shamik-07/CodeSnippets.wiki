@@ -3,7 +3,7 @@
 If you haven't generated SSH for Github and would like to know more about the same, please refer to this [guide](https://github.com/shamik-biswas-rft/CodeSnippets/wiki/Github-SSH-Config).
 
 If you have multiple Github accounts, i.e. one for work and the other personal, then this guide is perfect for you. 
-The need of having multiple SSH keys arise, when you would want to use work repos for certain projects and personal repos for personal use. 
+The need to have multiple SSH keys arise, when you would want to use work repos for certain projects and personal repos for others. 
 
 ## Generating a ssh config file and updating the ssh info
 * Generate SSH keys on Ubuntu for you work and personal Github accounts
