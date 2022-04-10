@@ -31,9 +31,8 @@ Line 3 prepares a command that runs cowsay when the image is executed.
 ## Running the image cowsay and removing the container after having run
 `docker run --rm cowsay`
 
- 
+Running the docker image will output the following:
 
-Will output the following image  
 Running Docker image of the official python build 
 
 docker run -it --rm python:rc 
