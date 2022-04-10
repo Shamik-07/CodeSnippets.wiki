@@ -41,7 +41,7 @@ docker build -t cowsay .
 docker run --rm cowsay
 ```
 
-Running the cowsay container will output the following:
+Running the cowsay container will output the following:\
 ![cowsay](https://github.com/shamik-biswas-rft/CodeSnippets/blob/main/images/Docker%20101/docker%20run%20cowsay.png)
 
 ## Some docker commands
