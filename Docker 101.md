@@ -32,49 +32,41 @@ Line 3 prepares a command that runs cowsay when the image is executed.
 `docker run --rm cowsay`
 
 Running the docker image will output the following:
+**INPUT LINK**
 
-Running Docker image of the official python build 
+## Running images from the Docker Hub
+Instead of creating a new image through dockerfile, one can also run official docker images and build the containers from the docker hub. One such example is the one below, wherein, the latest development version of the python is run. 
 
-docker run -it --rm python:rc 
+Running Docker image of the latest development build.\
+`docker run -it --rm python:rc`\
+The *-it* option are necessary for running the container interactively.
+The *rc*  tag is shorthand for release candidate and points to the latest development version of python.
 
- 
-
-The -it option are necessary for running the container interactively 
-
-The rc  tag is shorthand for release candidate and points to the latest development version of python 
-
- 
-
+## Python versions available in Docker Hub
 All python versions available in [docker hub](https://hub.docker.com/_/python/). More description for each version of python can be gleaned from the same source.
 
- 
+## Running a specific python version from Docker Hub
+Running a specific version of python in docker container and removing the container once finished running; e.g. below for final version of python 3.8.
+```
+docker run –it --rm python:3.8
+```
 
-Running a specific version of python in docker container and removing the container once finished running; e.g. below for final version of python 3.8 
+## Setting up a Python Environment by creating a Dockerfile 
+If there are multiple dockerfiles in the same directory then one can use the *-f* flag to be able to use a particular dockerfile to build the image. 
 
-docker run –it --rm python:3.8 
+### Creation of a dockerfile
+```sh
+vim Dockerfile_python
+```
 
-Setting up a Python Environment by creating a Dockerfile 
-
-If there are multiple dockerfiles in the same directory then one can use the –f flag to be able to use a particular dockerfile to build the image 
-
-There can be multiple dockerfiles in a single directory and one can choose the specific dockerfile with the –f flag 
-
- 
-
-Creation of a dockerfile can be made by using the below command  
-
-vim Dockerfile_python 
-
- 
-
-The following instructions to create a python environment and install certain packages 
+Paste the following content in the `Dockerfile_python`. The following instructions downloads a python version and installs mentioned packages.
 ```dockerfile
 FROM python:3.8-slim
 RUN python -m pip install \
         parse \
+        pandas
 ```
-The *slim* tag tells docker to build with a minimal debian installation to run the specified version of python successfully.
-This will create a "slim"mer docker image but all debian will not be available. 
+The *slim* tag tells docker to build with a minimal debian installation to run the specified version of python successfully. This will create a *"slim"*mer docker image but all debian will not be available. 
 
 Building the same dockerfile, which is in the same directory containing another dockerfile with the image name as python_slim 
 ```sh
