@@ -66,6 +66,8 @@ docker rmi <container name/first four characters of the image id>
 ```
 ![docker rmi](https://github.com/shamik-biswas-rft/CodeSnippets/blob/main/images/Docker%20101/docker%20rmi.png)
 
+For a comprehensive list of docker cli commands, visit [here](https://docs.docker.com/engine/reference/commandline/cli/)
+
 ## Running images from the Docker Hub
 Instead of creating a new image through dockerfile, one can also run official docker images and build the containers from the docker hub. One such example is the one below, wherein, the latest development version of the python is run. 
 
