@@ -41,8 +41,30 @@ docker build -t cowsay .
 docker run --rm cowsay
 ```
 
-Running the docker image will output the following:
-**INPUT LINK**
+Running the cowsay container will output the following:
+https://github.com/shamik-biswas-rft/CodeSnippets/blob/main/images/Docker%20101/docker%20run%20cowsay.png
+
+## Some docker commands
+### Listing docker containers
+```sh
+docker ps -a
+```
+https://github.com/shamik-biswas-rft/CodeSnippets/blob/main/images/Docker%20101/docker%20ps%20-a.png
+### Listing docker images
+```sh
+docker images
+```
+https://github.com/shamik-biswas-rft/CodeSnippets/blob/main/images/Docker%20101/docker%20images.png
+### Deleting/Removing containers
+```sh
+docker rm <container name/first four characters of the container id>
+```
+https://github.com/shamik-biswas-rft/CodeSnippets/blob/main/images/Docker%20101/docker%20rm.png
+### Deleting/Removing images
+```sh
+docker rmi <container name/first four characters of the image id>
+```
+https://github.com/shamik-biswas-rft/CodeSnippets/blob/main/images/Docker%20101/docker%20rmi.png
 
 ## Running images from the Docker Hub
 Instead of creating a new image through dockerfile, one can also run official docker images and build the containers from the docker hub. One such example is the one below, wherein, the latest development version of the python is run. 
@@ -70,7 +92,7 @@ If there are multiple dockerfiles in the same directory then one can use the *-f
 ```sh
 vim Dockerfile_python
 ```
-
+### Docker commands for the dockerfile
 Paste the following content in the `Dockerfile_python`. The following instructions downloads a python version and installs mentioned packages.
 ```dockerfile
 FROM python:3.8-slim
@@ -80,22 +102,20 @@ RUN python -m pip install \
 ```
 The *slim* tag tells docker to build with a minimal debian installation to run the specified version of python successfully. This will create a *"slim"*mer docker image but all debian will not be available. 
 
+### Building the dockerfile
 Building the same dockerfile, which is in the same directory containing another dockerfile with the image name as *python_slim*.
 ```sh
 docker build -f Dockerfile_python . -t py3.8_slim
 ```
-Running the *python_slim* container 
+### Running the *python_slim* container 
 ```sh
 docker run -it --rm python_slim 
 ```
-The above commands don't install a separate virtual environment to install the python packages. As each docker container is a separate environment many a times there is no need to create a separate virtual environment for installing separate python packages.
+The above commands don't install a separate virtual environment(venv) to install the python packages. As each docker container is a separate environment many a times there is no need to create a venv for installing separate python packages.
 
-Running a venv container in docker 
-
-As the venv cannot be activated by normal way the way to activate is to create a environment variable for the venv  
-
-# Set up and activate virtual environment 
- 
+## Creating a venv container in docker 
+As the venv cannot be activated by normal way the way to activate is to create a environment variable for the venv.
+### Set up and activate virtual environment 
 ```dockerfile
 ENV VIRTUAL_ENV "/venv"  
 RUN python -m venv $VIRTUAL_ENV 
