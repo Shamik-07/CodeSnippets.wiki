@@ -1,0 +1,106 @@
+# WIP: Docker Playground on Ubuntu
+
+Docker isn't natively installed on Ubuntu systems, but it can be easily installed by following the steps in the below link.
+
+## Installation on Ubuntu 
+https://docs.docker.com/engine/install/ubuntu/#install-using-the-repository 
+
+## Adding a Docker group to not prefix **sudo** for every Docker command 
+Before playing with Docker, there is one more important step to be taken. If you don't want to type **sudo** with every docker command then perform the steps in the following link: 
+https://docs.docker.com/engine/install/linux-postinstall/#manage-docker-as-a-non-root-user 
+ 
+
+## Create a Dockerfile
+`touch Dockerfile` or `vim Dockerfile` \
+This will create a Dockerfile in the current, but you can choose the directory of your choice to create the same. 
+ 
+Open the Dockerfile and paste the following commands:
+```dockerfile
+FROM ubuntu 
+RUN apt update && apt install -y cowsay 
+CMD ["/usr/games/cowsay", "Dockerfiles are cool!"] 
+```
+Line 1 bases the image on an existing image called ubuntu. You can do this independently of which system you’re running Docker on. 
+Line 2 installs a program named cowsay. 
+Line 3 prepares a command that runs cowsay when the image is executed. 
+
+Running the image from the Dockerfile in cd 
+
+docker build -t cowsay . 
+
+t cowsay will tag your image with the name cowsay 
+
+ 
+
+Running the image cowsay and removing the container after having run it 
+
+docker run --rm cowsay 
+
+ 
+
+Will output the following image  
+Running Docker image of the official python build 
+
+docker run -it --rm python:rc 
+
+ 
+
+The -it option are necessary for running the container interactively 
+
+The rc  tag is shorthand for release candidate and points to the latest development version of python 
+
+ 
+
+All python versions available in [docker hub](https://hub.docker.com/_/python/). More description for each version of python can be gleaned from the same source.
+
+ 
+
+Running a specific version of python in docker container and removing the container once finished running; e.g. below for final version of python 3.8 
+
+docker run –it --rm python:3.8 
+
+Setting up a Python Environment by creating a Dockerfile 
+
+If there are multiple dockerfiles in the same directory then one can use the –f flag to be able to use a particular dockerfile to build the image 
+
+There can be multiple dockerfiles in a single directory and one can choose the specific dockerfile with the –f flag 
+
+ 
+
+Creation of a dockerfile can be made by using the below command  
+
+vim Dockerfile_python 
+
+ 
+
+The following instructions to create a python environment and install certain packages 
+```dockerfile
+FROM python:3.8-slim
+RUN python -m pip install \
+        parse \
+```
+The *slim* tag tells docker to build with a minimal debian installation to run the specified version of python successfully.
+This will create a "slim"mer docker image but all debian will not be available. 
+
+Building the same dockerfile, which is in the same directory containing another dockerfile with the image name as python_slim 
+```sh
+docker build -f Dockerfile_python . -t py3.8_slim
+```
+
+ 
+
+Running the python_slim container 
+
+docker run -it --rm python_slim 
+
+Running a venv container in docker 
+
+As the venv cannot be activated by normal way the way to activate is to create a environment variable for the venv  
+
+# Set up and activate virtual environment 
+ 
+```dockerfile
+ENV VIRTUAL_ENV "/venv"  
+RUN python -m venv $VIRTUAL_ENV 
+ENV PATH "$VIRTUAL_ENV/bin:$PATH" 
+```
