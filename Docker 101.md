@@ -1,4 +1,4 @@
-# WIP: Docker Playground on Ubuntu
+# Docker Playground on Ubuntu
 
 Docker isn't natively installed on Ubuntu systems, but it can be easily installed by following the steps in the below link.
 
