@@ -24,17 +24,12 @@ Line 1 bases the image on an existing image called ubuntu. You can do this indep
 Line 2 installs a program named cowsay. 
 Line 3 prepares a command that runs cowsay when the image is executed. 
 
-Running the image from the Dockerfile in cd 
+## Building the container from the Dockerfile in current directory 
+`docker build -t cowsay .`\
+*-t cowsay* will tag the image with the name cowsay.
 
-docker build -t cowsay . 
-
-t cowsay will tag your image with the name cowsay 
-
- 
-
-Running the image cowsay and removing the container after having run it 
-
-docker run --rm cowsay 
+## Running the image cowsay and removing the container after having run
+`docker run --rm cowsay`
 
  
 
