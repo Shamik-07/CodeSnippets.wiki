@@ -11,7 +11,13 @@ https://docs.docker.com/engine/install/linux-postinstall/#manage-docker-as-a-non
  
 
 ## Create a Dockerfile
-`touch Dockerfile` or `vim Dockerfile` \
+```sh
+touch Dockerfile
+``` 
+or 
+```sh
+vim Dockerfile
+```
 This will create a Dockerfile in the current, but you can choose the directory of your choice to create the same. 
  
 Open the Dockerfile and paste the following commands:
@@ -25,11 +31,15 @@ Line 2 installs a program named cowsay.
 Line 3 prepares a command that runs cowsay when the image is executed. 
 
 ## Building the container from the Dockerfile in current directory 
-`docker build -t cowsay .`\
+```sh
+docker build -t cowsay .
+```
 *-t cowsay* will tag the image with the name cowsay.
 
 ## Running the image cowsay and removing the container after having run
-`docker run --rm cowsay`
+```sh
+docker run --rm cowsay
+```
 
 Running the docker image will output the following:
 **INPUT LINK**
@@ -38,7 +48,9 @@ Running the docker image will output the following:
 Instead of creating a new image through dockerfile, one can also run official docker images and build the containers from the docker hub. One such example is the one below, wherein, the latest development version of the python is run. 
 
 Running Docker image of the latest development build.\
-`docker run -it --rm python:rc`\
+```sh
+docker run -it --rm python:rc
+```
 The *-it* option are necessary for running the container interactively.
 The *rc*  tag is shorthand for release candidate and points to the latest development version of python.
 
@@ -47,7 +59,7 @@ All python versions available in [docker hub](https://hub.docker.com/_/python/).
 
 ## Running a specific python version from Docker Hub
 Running a specific version of python in docker container and removing the container once finished running; e.g. below for final version of python 3.8.
-```
+```sh
 docker run –it --rm python:3.8
 ```
 
@@ -68,16 +80,15 @@ RUN python -m pip install \
 ```
 The *slim* tag tells docker to build with a minimal debian installation to run the specified version of python successfully. This will create a *"slim"*mer docker image but all debian will not be available. 
 
-Building the same dockerfile, which is in the same directory containing another dockerfile with the image name as python_slim 
+Building the same dockerfile, which is in the same directory containing another dockerfile with the image name as *python_slim*.
 ```sh
 docker build -f Dockerfile_python . -t py3.8_slim
 ```
-
- 
-
-Running the python_slim container 
-
+Running the *python_slim* container 
+```sh
 docker run -it --rm python_slim 
+```
+The above commands don't install a separate virtual environment to install the python packages. As each docker container is a separate environment many a times there is no need to create a separate virtual environment for installing separate python packages.
 
 Running a venv container in docker 
 
