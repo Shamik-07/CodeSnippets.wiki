@@ -42,29 +42,29 @@ docker run --rm cowsay
 ```
 
 Running the cowsay container will output the following:
-https://github.com/shamik-biswas-rft/CodeSnippets/blob/main/images/Docker%20101/docker%20run%20cowsay.png
+![cowsay](https://github.com/shamik-biswas-rft/CodeSnippets/blob/main/images/Docker%20101/docker%20run%20cowsay.png)
 
 ## Some docker commands
 ### Listing docker containers
 ```sh
 docker ps -a
 ```
-https://github.com/shamik-biswas-rft/CodeSnippets/blob/main/images/Docker%20101/docker%20ps%20-a.png
+![docker ps -a](https://github.com/shamik-biswas-rft/CodeSnippets/blob/main/images/Docker%20101/docker%20ps%20-a.png)
 ### Listing docker images
 ```sh
 docker images
 ```
-https://github.com/shamik-biswas-rft/CodeSnippets/blob/main/images/Docker%20101/docker%20images.png
+![docker images](https://github.com/shamik-biswas-rft/CodeSnippets/blob/main/images/Docker%20101/docker%20images.png)
 ### Deleting/Removing containers
 ```sh
 docker rm <container name/first four characters of the container id>
 ```
-https://github.com/shamik-biswas-rft/CodeSnippets/blob/main/images/Docker%20101/docker%20rm.png
+![docker rm](https://github.com/shamik-biswas-rft/CodeSnippets/blob/main/images/Docker%20101/docker%20rm.png)
 ### Deleting/Removing images
 ```sh
 docker rmi <container name/first four characters of the image id>
 ```
-https://github.com/shamik-biswas-rft/CodeSnippets/blob/main/images/Docker%20101/docker%20rmi.png
+![docker rmi](https://github.com/shamik-biswas-rft/CodeSnippets/blob/main/images/Docker%20101/docker%20rmi.png)
 
 ## Running images from the Docker Hub
 Instead of creating a new image through dockerfile, one can also run official docker images and build the containers from the docker hub. One such example is the one below, wherein, the latest development version of the python is run. 
