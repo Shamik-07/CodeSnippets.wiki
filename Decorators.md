@@ -28,7 +28,7 @@ Looking inside `some_decorator`, there is another function `wrapper`, which take
 Finally we are returning the wrapper object without, which our decorator object would be defunct. Try this too by commenting `return wrapper`!
 
 The `func` argument in `some_decorator` is being accessed inside `wrapper` by `value`. This is called a **closure**.
-#### Closure
+### Closure
 The main feature of a closure is that it has **full access to the variables and names defined in the local namespace where the closure was created**, even though the enclosing function has returned and finished executing. E.g. `wrapper` has access to the `func` argument in `some_decorator` even though that function has been executed, this is because a **closure causes the inner function to retain state**.
 
 The structure of a **closure** is the same as the structure of `some_decorator`.
@@ -36,7 +36,7 @@ The structure of a **closure** is the same as the structure of `some_decorator`.
 * A variable is being referenced from the enclosing function i.e `func` is being referenced from `some_decorator`
 * At the end the inner function is being returned i.e. `return wrapper`
 
-Examples of static and dynamic closures are [here](https://github.com/shamik-biswas-rft/CodeSnippets/tree/main/closure).
+**Examples of static and dynamic closures are [here](https://github.com/shamik-biswas-rft/CodeSnippets/tree/main/closure).**
 
 ### Functools as decorator
 Importing *functools* and using it as a decorator is the first use of decorators. `@functools.wraps(func)` wraps any function passed to `some_decorator` so that when we introspect `func` i.e. `help(func)` or `func__name__`, it would be pointing to the *name* and *help* of `func` instead of the wrapper function, `wrapper`, that it's wrapped with. Try removing `@functools.wraps(func)` and run `help(say_hi)` and `say_hi.__name__`.
