@@ -1,4 +1,4 @@
-# Decorators
+# Decorators, what are they?
 It's a function which wraps other functions. This definition might not be clear, however, fret not and read on.
 
 ## Simple Decorators
