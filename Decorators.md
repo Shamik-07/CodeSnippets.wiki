@@ -27,6 +27,17 @@ The name of the decorator is `some_decorator` and it's decorating/wrapping anoth
 Looking inside `some_decorator`, there is another function `wrapper`, which takes in any number of `args` and `kwargs`, assigns a `value` to the function it's wrapping, in our case `say_hi`, and returns the wrapped function and its values. If we don't return the `value` parameter then it will not return the dictionary object of `say_hi`. Try it by commenting `return value`!
 Finally we are returning the wrapper object without, which our decorator object would be defunct. Try this too by commenting `return wrapper`!
 
+The `func` argument in `some_decorator` is being accessed inside `wrapper` by `value`. This is called a **closure**.
+#### Closure
+The main feature of a closure is that it has **full access to the variables and names defined in the local namespace where the closure was created**, even though the enclosing function has returned and finished executing. E.g. `wrapper` has access to the `func` argument in `some_decorator` even though that function has been executed, this is because a **closure causes the inner function to retain state**.
+
+The structure of a **closure** is the same as the structure of `some_decorator`.
+* There's an inner function i.e. `wrapper`
+* A variable is being referenced from the enclosing function i.e `func` is being referenced from `some_decorator`
+* At the end the inner function is being returned i.e. `return wrapper`
+
+Examples of static and dynamic closures are [here](https://github.com/shamik-biswas-rft/CodeSnippets/tree/main/closure).
+
 ### Functools as decorator
 Importing *functools* and using it as a decorator is the first use of decorators. `@functools.wraps(func)` wraps any function passed to `some_decorator` so that when we introspect `func` i.e. `help(func)` or `func__name__`, it would be pointing to the *name* and *help* of `func` instead of the wrapper function, `wrapper`, that it's wrapped with. Try removing `@functools.wraps(func)` and run `help(say_hi)` and `say_hi.__name__`.
 
@@ -106,7 +117,7 @@ This is a method which is independent of the `Circle` class and can be accessed 
 
 ## Cool Decorators
 Now that we have an idea about some decorators, let's look at some other cool ones. [This](https://github.com/shamik-biswas-rft/CodeSnippets/tree/main/decorators) directory contains the codes.
-### Timer Deccorator
+### Timer Decorator
 The first one is a timer function, which calculates how much time a function takes to execute. 
 <details>
   <summary>Click to expand the code!</summary>
@@ -191,3 +202,4 @@ This decorator is useful for checking which function is being called and the val
         return sum(1/math.factorial(num) for num in range(num_terms))
   ```
 </details>
+
