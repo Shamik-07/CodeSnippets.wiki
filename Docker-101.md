@@ -71,12 +71,17 @@ For a comprehensive list of docker cli commands, visit [here](https://docs.docke
 ## Running images from the Docker Hub
 Instead of creating a new image through dockerfile, one can also run official docker images and build the containers from the docker hub. One such example is the one below, wherein, the latest development version of the python is run. 
 
-Running Docker image of the latest development build.\
+Running Docker image of the latest development build
 ```sh
 docker run -it --rm python:rc
 ```
 The *-it* option are necessary for running the container interactively.
 The *rc*  tag is shorthand for release candidate and points to the latest development version of python.
+
+Stopping a docker container
+```sh
+docker stop python:rc
+```
 
 ## Python versions available in Docker Hub
 All python versions available in [docker hub](https://hub.docker.com/_/python/). More description for each version of python can be gleaned from the same source.
