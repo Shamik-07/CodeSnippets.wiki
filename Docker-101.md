@@ -45,6 +45,37 @@ Running the cowsay container will output the following:\
 ![cowsay](https://github.com/shamik-biswas-rft/CodeSnippets/blob/main/images/Docker%20101/docker%20run%20cowsay.png)
 
 ## Some docker commands
+### Pulling a docker image
+```sh
+# docker pull <image name>
+docker pull python
+```
+### Pulling a specific version docker image
+```sh
+# docker pull <image name>:<version>
+docker pull python:3.8
+```
+Executing a command inside the running docker container, detached mode. This example creates a folder.
+```sh
+# docker exec -d <container name> <command>
+docker exec -d ubuntu_bash touch /tmp/execWorks
+```
+Running the shell interactively inside a docker container.
+```sh
+docker exec -it <container_id/name> /bin/bash
+docker exec -it ubuntu_bash /bin/bash
+```
+Naming a container
+```sh
+# docker rum -d --name <new name> <image name>
+docker run -d --name redis_new redis
+```
+
+Running a docker image on a specific port. 
+```sh
+# docker run -p <host_port_number>:<container_port> <image_name>
+docker run -p 6000:6379 redis
+```
 ### Listing docker containers
 ```sh
 docker ps -a
@@ -71,13 +102,18 @@ For a comprehensive list of docker cli commands, visit [here](https://docs.docke
 ## Running images from the Docker Hub
 Instead of creating a new image through dockerfile, one can also run official docker images and build the containers from the docker hub. One such example is the one below, wherein, the latest development version of the python is run. 
 
-Running Docker image of the latest development build
+Running Docker image of the latest development build natively in the terminal
 ```sh
 docker run -it --rm python:rc
 ```
-The *-it* option are necessary for running the container interactively.
+The *-it* option are necessary for running the container interactively. This runs the container natively in the terminal.
 The *rc*  tag is shorthand for release candidate and points to the latest development version of python.
+The *rm* option is to remove the container once you have finished running it.
 
+Running Docker image of the latest development build in the background
+```sh
+docker run -d --rm python:rc
+```
 Stopping a docker container
 ```sh
 docker stop python:rc
