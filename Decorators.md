@@ -258,3 +258,23 @@ This decorator just repeats the function as many times as one wants.
 </details>
 
 Calling the function `say_hi_once()` and `say_hi_thrice()` will yield the `repeated print statements` but return only one time the function `return statement`. If the `return statement` were to be returned as many times as the `repeated print statements`, then the code can be modified accordingly.
+
+### Using a cache decorator
+This uses the default cache of the Standard Library to store previously calculated results, which can be used to calculate future results. This type of problems can be solved with dynamic programming also, using a data structure such as heap to store the previously calculated results. For instance, to solve a *fibonacci series* one can perform the following:
+<details>
+  <summary> Click to expand the code!</summary>
+
+
+  ```python
+    import functools
+
+    # usually the cache size is 128, however, we are setting it to 4 here
+    @functools.lru_cache(maxsize=4)
+    def fibonacci(num):
+        # print(f"Calculating fibonacci({num})")
+        if num < 2:
+            return num
+        return fibonacci(num - 1) + fibonacci(num - 2)
+
+  ```
+</details>
