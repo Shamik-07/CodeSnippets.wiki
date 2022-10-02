@@ -1,4 +1,5 @@
 # Package Dependency Management with Poetry
+[Official Poetry Website](https://python-poetry.org/docs/)
 
 ## Installation of Poetry in a separate venv
 [Instructions from the official website here](https://python-poetry.org/docs/#installing-with-the-official-installer)
