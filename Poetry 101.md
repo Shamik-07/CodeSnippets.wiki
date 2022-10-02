@@ -45,6 +45,7 @@ curl -sSL https://install.python-poetry.org | python3 - --uninstall
 poetry new my_poetry
 ```
 This creates a new directory `my_poetry` which has the following structure. Notice that the package name is by default `my_poetry`.
+
 ![Poetry Project Structure](https://github.com/shamik-biswas-rft/CodeSnippets/blob/main/images/poetry/poetry_project_structure.png)
 
 To create a new poetry project with a different package name.
@@ -53,6 +54,7 @@ To create a new poetry project with a different package name.
 poetry new my_poetry --name mypoetry
 ```
 This creates a new directory `my_poetry` which has the following structure. Notice that the package name is not default but what you set it to be `mypoetry`.
+
 ![Poetry Project Structure With Specific Package Name](https://github.com/shamik-biswas-rft/CodeSnippets/blob/main/images/poetry/poetry_project_structure_with_specific_package_name.png)
 
 However, if one wants to house all the code under a particular folder called, for instance `src`, then while making a new poetry project one can specify the same.
@@ -61,6 +63,7 @@ However, if one wants to house all the code under a particular folder called, fo
 poetry new my_poetry --src
 ```
 This creates a new directory `my_poetry` which has the following structure. Notice that the package name is default but it's inside the `src` folder.
+
 ![Poetry Project Structure With Specific Package Name](https://github.com/shamik-biswas-rft/CodeSnippets/blob/main/images/poetry/poetry_project_structure_with_src.png)
 
 
