@@ -27,9 +27,15 @@ pyenv install miniconda3-3.7-4.12.0
 ## Select a particular python version
 To select a Pyenv-installed Python as the version to use, run one of the following commands:
 `pyenv shell <version>` -- select just for current shell session
+
 `pyenv shell` -- displays the current python version for current shell session
+
 `pyenv local <version>` -- automatically select whenever you are in the current directory (or its subdirectories)
+
 `pyenv local` -- displays the current python version whenever you are in the current directory (or its subdirectories)
+
 `pyenv global <version>` -- select globally for your user account
+
 `pyenv global` -- displays the current python version globally for your user account
+
 `pyenv global system` -- select globally the system python for your user account
