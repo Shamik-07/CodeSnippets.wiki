@@ -1,20 +1,36 @@
 # Install any python version without a package manager
 
 ## Installation of Pyenv
-[Official Installation](https://github.com/pyenv/pyenv#installation)
+[Automatic Installation](https://github.com/pyenv/pyenv-installer#installation--update--uninstallation)
 ## Installation for Ubuntu
 Adding commands to `~/.bashrc`
 ```sh
-echo 'export PYENV_ROOT="$HOME/.pyenv"' >> ~/.bashrc
-echo 'command -v pyenv >/dev/null || export PATH="$PYENV_ROOT/bin:$PATH"' >> ~/.bashrc
-echo 'eval "$(pyenv init -)"' >> ~/.bashrc
-```
-Add following commands to `~/.profile`
-```sh
-echo 'export PYENV_ROOT="$HOME/.pyenv"' >> ~/.profile
-echo 'command -v pyenv >/dev/null || export PATH="$PYENV_ROOT/bin:$PATH"' >> ~/.profile
-echo 'eval "$(pyenv init -)"' >> ~/.profile
+curl https://pyenv.run | bash
 ```
 ### Restart bash
 `exec "$SHELL"`
-
+## Install dependencies
+[Official Instructions](https://github.com/pyenv/pyenv/wiki#suggested-build-environment)
+```sh
+sudo apt update; sudo apt install make build-essential libssl-dev zlib1g-dev \
+libbz2-dev libreadline-dev libsqlite3-dev wget curl llvm \
+libncursesw5-dev xz-utils tk-dev libxml2-dev libxmlsec1-dev libffi-dev liblzma-dev
+```
+## Pyenv Update
+```sh
+pyenv update
+```
+## Install any version of python
+```sh
+# pyenv install <python version>
+pyenv install miniconda3-3.7-4.12.0
+```
+## Select a particular python version
+To select a Pyenv-installed Python as the version to use, run one of the following commands:
+`pyenv shell <version>` -- select just for current shell session
+`pyenv shell` -- displays the current python version for current shell session
+`pyenv local <version>` -- automatically select whenever you are in the current directory (or its subdirectories)
+`pyenv local` -- displays the current python version whenever you are in the current directory (or its subdirectories)
+`pyenv global <version>` -- select globally for your user account
+`pyenv global` -- displays the current python version globally for your user account
+`pyenv global system` -- select globally the system python for your user account
