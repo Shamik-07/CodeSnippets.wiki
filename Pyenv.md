@@ -3,7 +3,6 @@
 ## Installation of Pyenv
 [Automatic Installation](https://github.com/pyenv/pyenv-installer#installation--update--uninstallation)
 ## Installation for Ubuntu
-Adding commands to `~/.bashrc`
 ```sh
 curl https://pyenv.run | bash
 ```
