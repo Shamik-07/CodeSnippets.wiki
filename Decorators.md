@@ -102,7 +102,8 @@ Classmethods are factory methods, which create a specific instance of the class.
 `unit_circle` can access all the methods of `Circle` and has access to all the other attributes as well. 
 
 Another such example and the entire [code](https://github.com/shamik-biswas-rft/CodeSnippets/blob/main/decorators/employee_creation.py).
-In this case there's an existing class to create employee records, however, this class requires `first, last and pay` arguments in a certain format*('Bambino', 'Jones', 50000)* to create a new employee. However, if the format changes i.e. *'John-Doe-70000'*, we can create a separate *@classmethod* to process the same. This *class method* takes a string as input and creates new employee records. The code below does the same. 
+In this case there's an existing class to create employee records, however, this class requires `first, last and pay` arguments in a certain format *('Bambino', 'Jones', 50000)* to create a new employee. However, if the format changes i.e. *'John-Doe-70000'*, we can create a separate *@classmethod* to process the same. This *class method* takes a string as input and creates new employee records. The code below does the same. 
+
 <details>
   <summary>Click to expand the code!</summary>
 
@@ -113,7 +114,9 @@ In this case there's an existing class to create employee records, however, this
       return cls(first, last, pay)
   ```
 </details>
+
 Another example of *class method* is when we use to set the `raise amount`. Refer to the code below.
+
 <details>
   <summary>Click to expand the code!</summary>
 
