@@ -26,6 +26,19 @@ An example of the ssh_config file can be found [here](https://github.com/shamik-
 
 There are two parameters, which are configurable i.e. **Host & IdentityFile**. The first can be any string you choose, in my case it is **personal-github & work-github** and the second needs to be path to the Identityfile for the personal and work ssh ids. 
 
+## Checking ssh connections for personal and work
+For personal
+```bash
+ssh -T personal-github
+```
+You will notice a similar output`Hi Shamik-07! You've successfully authenticated, but GitHub does not provide shell access.`
+
+For work
+```bash
+ssh -T work-github
+```
+You will notice a similar output`Hi shamik-biswas-rft! You've successfully authenticated, but GitHub does not provide shell access.`
+
 ## Cloning with work ssh
 Normally if one would like to clone a repo, e.g. https://github.com/shamik-biswas-rft/CodeSnippets, through ssh:
 * `git clone git@github.com:shamik-biswas-rft/CodeSnippets.git`
