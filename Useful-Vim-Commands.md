@@ -33,9 +33,6 @@ Execute the following in your bash
 1. Command Mode
 `Ctrl + Shift + V`
 
-## To save changes
-`:w`
-
 ## To search for a pattern
 `/<pattern>`
 Use `n` to move to the next item found
@@ -45,6 +42,8 @@ General pattern`:[range]s/{pattern}/{string}/[flags]`. E.g. search in the entire
 ```bash
 :%s/foo/bar/ci
 ```
+## To save changes
+`:w`
 
 ## To quit without saving your changes
 `!q`
