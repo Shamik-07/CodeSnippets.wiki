@@ -1,5 +1,6 @@
 # Pytest
 Instead of unit tests, python has pytest, which requires less boiler plate ccode to set up and has a much easier learing curve than unit tests.
+[Official documentation](https://docs.pytest.org/en/stable/index.html)
 ## Install pytest
 ```sh
 pip install pytest
