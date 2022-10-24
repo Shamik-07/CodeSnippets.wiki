@@ -1,5 +1,5 @@
 # Pytest
-Instead of unit tests, python has pytest, which requires less boiler plate ccode to set up and has a much easier learing curve than unit tests.
+Instead of unit tests, python has pytest, which requires less boilerplate code to set up and has a much easier learning curve than unit tests.
 [Official documentation](https://docs.pytest.org/en/stable/index.html)
 ## Install pytest
 ```sh
@@ -21,7 +21,7 @@ Let's say we have a bunch of tests all testing `get_age`, refer [here](https://g
 ### Creating a separate file conftest.py and sharing fixtures
 [Official link for conftest.py](https://docs.pytest.org/en/stable/reference/fixtures.html#conftest-py-sharing-fixtures-across-multiple-files)
 
-A single `test` directory can have several conftest.py inside subdirectories and pytest will initialise them accordingly in the respective tests. More on this in the link above.
+A single `test` directory can have several conftest.py inside sub-directories and pytest will initialise them accordingly in the respective tests. More on this in the link above.
 
 For our example, creating a single conftest.py and including all fixtures in them works as good as creating a separate fixture inside the relevant test file. Refer [here](https://github.com/shamik-biswas-rft/CodeSnippets/blob/main/pytest/tests/conftest.py) for the `conftest.py` file.
 ### Safely setting up and tearing down fixture
