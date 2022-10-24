@@ -14,7 +14,7 @@ Since the test above is in a tests directory and is in the `test_main.py` file, 
 ```sh
 pytest tests/test_main.py::test_my_name
 ```
-More useful commands [below](##Useful-pytest-commands).
+More useful commands [below](#Useful-pytest-commands).
 ## Pytest fixture
 Let's say we have a bunch of tests all testing `get_age`, refer [here](https://github.com/shamik-biswas-rft/CodeSnippets/blob/6ca7470904c33c6d426e3e355a22a708ebeab2ce/pytest/tests/test_main.py#L24) with the same date "1992/09/08" instead of splitting the dates every time in every test we can create it once and access it for all the tests. This is what a **pytest fixture** does.
 ### Creating a separate file conftest.py and sharing fixtures
@@ -27,7 +27,7 @@ For our example, creating a single conftest.py and including all fixtures in the
 In the `conftest.py`, refer [here](https://github.com/shamik-biswas-rft/CodeSnippets/blob/main/pytest/tests/conftest.py), the fixtures are being set up before the relevant tests and being torn down accordingly too. Notice that each fixture is changing a single state, for instance. the `input_value` fixture is creating an input and yielding the input and deleting the input after the function has used it. Irrespective of the test failing the fixture is tearing down the state. This is different from a `return` statement and is the prefered way to safely set up and tear down a fixture even if there are exceptions. More on this [here](https://docs.pytest.org/en/stable/how-to/fixtures.html#yield-fixtures-recommended). 
 
 ## Using pytest markers
-Pytest markers are used to select, skip, set any metadata to the tests. If custom markers aren't configured in a pytest configuration file, refer [here](##Working-with-pytest.ini) for creating a pytest configuration file, then it will throw up warnings.
+Pytest markers are used to select, skip, set any metadata to the tests. If custom markers aren't configured in a pytest configuration file, refer [here](#Working-with-pytest.ini) for creating a pytest configuration file, then it will throw up warnings.
 
 ### Getting default and configured pytest markers
 `pytest --markers`
