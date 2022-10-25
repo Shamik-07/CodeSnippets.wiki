@@ -39,7 +39,7 @@ Use `n` to move to the next item found
 
 ## To find and replace
 General pattern`:[range]s/{pattern}/{string}/[flags]`. E.g. search in the entire file, confirm before replacing, and case insensitive search(by default it's case sensitive search)
-```bash
+```sh
 :%s/foo/bar/ci
 ```
 ## To save changes
