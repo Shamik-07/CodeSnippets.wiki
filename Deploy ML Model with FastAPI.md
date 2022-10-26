@@ -1,4 +1,5 @@
 # Deploying Models with FastAPI
+This will show the basics of deploying a model with FastAPI. The model is a common object detection model.
 ## Installation through requirements.txt
 Put the following in a `requirements.txt` file and install it a venv with `python 3.8`.
 ```sh
@@ -10,7 +11,7 @@ uvicorn==0.16.0
 python-multipart==0.0.5
 fastapi==0.70.1
 nest-asyncio==1.5.4
-jupyterlab==3.2.5 # optional
+jupyterlab==3.2.5 # optional and if you want to run jupyter notebook instead
 ```
 ## FastAPI
 We will be using a *client-server* model, the *server* hosting the models and the *client* making prediction requests.
