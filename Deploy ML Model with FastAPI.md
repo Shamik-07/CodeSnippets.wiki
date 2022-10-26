@@ -10,7 +10,7 @@ tensorflow==2.7.0
 uvicorn==0.16.0
 python-multipart==0.0.5
 fastapi==0.70.1
-nest-asyncio==1.5.4
+nest-asyncio==1.5.4 # optional and if you want to run jupyter notebook instead
 jupyterlab==3.2.5 # optional and if you want to run jupyter notebook instead
 ```
 ## FastAPI
@@ -81,10 +81,47 @@ uvicorn.run("deploying_object_classification_model_w_FastAPI:app", host=host, po
 ```
 You can try it yourself by running either of the commands, make sure that have enabled your venv:
 ```sh
-python deploying_object_classification_model_w_FastAPI.py 
+python deploying_object_detection_model_w_FastAPI.py 
 ```
 or
 ```sh
-uvicorn deploying_object_classification_model_w_FastAPI:app --reload
+uvicorn deploying_object_detection_model_w_FastAPI:app --reload
 ```
 You will also be able to notice the sample images under [here](https://github.com/shamik-biswas-rft/CodeSnippets/tree/main/images/object_classification/example_images) and upon running the code you will be able to see the predictions under the `ml_productionisation/images_with_boxes/` directory, which will be automatically created once you run the script.
+## Interacting with the server
+The obvious way is to access it via `http://localhost:8000/docs`, however, one can also interact with it using `code`.
+To interact with `code`, one needs to use the `requests` library. To send a **POST request** to the `/predict` endpoint, one must supply the following:
+```python
+base_url = 'http://localhost:8000'
+endpoint = '/predict'
+model = 'yolov3-tiny'
+url_with_endpoint_no_params = base_url + endpoint
+full_url = url_with_endpoint_no_params + "?model=" + model
+```
+Notice that to send a **POST request** to the `/predict` endpoint we need to add **a "?" character followed by the name of the parameter and its value.** So the entire *URL* would look like this `'http://localhost:8000/predict?model=yolov3-tiny'`. As the `/predict` endpoint does require a second parameter i.e. file(image), we need to pass this as well but we won't be passing it within the *URL* but rather using the `requests` library instead. The entire code is [here](https://github.com/shamik-biswas-rft/CodeSnippets/blob/main/ml_productionisation/interacting_with_deployed_object_detection_model.py), however some of the important snippets are below:
+```python
+def response_from_server(url, image_file, verbose=True):
+	files = {'file': image_file}
+    response = requests.post(url, files=files)
+    return response
+
+def display_image_from_response(response, filename):
+	image_stream = io.BytesIO(response.content)
+    image_stream.seek(0)
+    file_bytes = np.asarray(bytearray(image_stream.read()), dtype=np.uint8)
+    image = cv2.imdecode(file_bytes, cv2.IMREAD_COLOR)
+    cv2.imwrite(f'images_predicted/{filename}', image)
+```
+**Note: The entire code should be run after running the server(deploying_object_detection_model_w_FastAPI.py).**
+### Including confidence level to `/predict` endpoint
+Additionally, one can also include the *confidence level* as a separate parameter to the `/predict` endpoint, since the `cv.detect_common_objects` method has an argument `confidence`. To do so, one needs to change the `/predict` endpoint to:
+```python
+@app.post("/predict") 
+def prediction(model: Model, file: UploadFile = File(...), confidence: str):
+	...
+	...
+	# Run object detection
+    bbox, label, conf = cv.detect_common_objects(image, model=model, confidence=confidence)
+    ...
+```
+The *URL* must be also changed to `'http://localhost:8000/predict?model=yolov3-tiny&confidence=0.3'`.
