@@ -96,3 +96,6 @@ pytest test_mod.py::test_func
 ```sh
 pytest test_mod.py::TestClass::test_method
 ```
+
+# Include mock tests
+https://realpython.com/python-mock-library/#what-is-mocking
