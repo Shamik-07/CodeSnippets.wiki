@@ -63,6 +63,21 @@ Sometimes, it's not worth running all the tests in a repo, while there are failu
 # will stop running the tests if it encounters a single failed test
 pytest -v --maxfail 1 <filename/dir>
 ```
+## Mocking with pytest-mock(thin-wrapper around the mock package for easier use with pytest)
+This is a package for using mocking tests in pytest.
+### Installation
+```sh
+pip install pytest-mock
+```
+### Mocking tests in pytest
+Any test, which has the `mocker` object as an argument to any test, e.g. `test_get_operating_system_mocked(mocker)` can mock a specific method, class or an object. The following piece of code shows the same and the entire code can be viewed [here](https://github.com/shamik-biswas-rft/CodeSnippets/blob/cce1f01e014cfad4b87606635719bd40508cba6f/pytest/tests/test_main.py#L124):
+```python
+def test_operation_system_is_linux_mocked(mocker):
+    # Mock the operatng system function and return False for testing Linux
+    mocker.patch('test_main.is_windows', return_value=False)
+    assert get_operating_system() == 'Linux'
+```
+Here the `mocker` object patches the `is_windows` method in *test_main* file and returns `False`, so when the `get_operating_system()` method is called it returns `False`, which returns `Linux` and thus the assertion passes. As the `pytest-mock` library is a wrapper on the `mock` library it supports all the methods of it and for a detailed list of methods, refer [here](https://pytest-mock.readthedocs.io/en/latest/usage.html).
 ## Useful pytest commands
 ### Printing a print statement to the console while running pytest
 ```sh
