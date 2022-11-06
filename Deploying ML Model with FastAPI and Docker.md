@@ -1,4 +1,3 @@
-# Deploying ML Model with FastAPI and Docker
 One can deploy any ML Model with FastAPI and a wiki for the same has been also created. Refer [here](https://github.com/shamik-biswas-rft/CodeSnippets/wiki/Deploy-ML-Model-with-FastAPI) for more info. 
 
 ## Setting up a ML Model with FastAPI(single data point)
