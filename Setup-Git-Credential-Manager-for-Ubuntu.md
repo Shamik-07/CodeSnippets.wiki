@@ -7,9 +7,13 @@
 ## Store Credentials in pass and initialise it as a git repository to track your saved passwords
 For more details on [pass](https://www.passwordstore.org/)
 * `sudo apt install pass`
-**Copy the public key id for future reference**
+* `export GCM_CREDENTIAL_STORE=gpg`
+
+
 * `gpg --gen-key`
+
 **One can always list all the gpg generated keys `gpg --list-keys`**
-* `pass init "<first 6 chars of gpg-public-id> and whatever else string you want"`
-e.g. `pass init "B430F0 Password Storage Key"`
+
+* `pass init <gpg-public-id>`
+e.g. `pass init 0086A77440BBA63....`
 * `pass git init`
