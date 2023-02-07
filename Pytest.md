@@ -11,7 +11,7 @@ Each test must start or end with the substring `test`, e.g. test_my_name. `pytes
 There's no need to create a class and all tests can be functions. A simple `assert` statement always works because of pytest's [advanced assertion introspection](https://docs.python.org/3/reference/simple_stmts.html#assert).
 
 ### To run the pytest
-Since the test above is in a tests directory and is in the `test_main.py` file, we need to mention the same along with the test name`(test_my_name)` to run it. If we don't then it will run all the tests in the `tests` directory and any other directory/sub-directory, which contains tests. Try it by downloading [this](https://github.com/shamik-biswas-rft/CodeSnippets/tree/main/pytest/tests) folder and running just `pytest`.
+Since the test is in a tests directory and is in the `test_main.py` file, we need to mention the same along with the test name`(test_my_name)` to run it. If we don't then it will run all the tests in the `tests` directory and any other directory/sub-directory, which contains tests. Try it by downloading [this](https://github.com/shamik-biswas-rft/CodeSnippets/tree/main/pytest/tests) folder and running just `pytest`.
 ```sh
 pytest tests/test_main.py::test_my_name
 ```
