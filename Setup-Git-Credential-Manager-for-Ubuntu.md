@@ -17,3 +17,9 @@ For more details on [pass](https://www.passwordstore.org/)
 * `pass init <gpg-public-id>`
 e.g. `pass init 0086A77440BBA63....`
 * `pass git init`
+
+In case you are facing this error:
+
+`fatal: GPG_TTY is not set; add `export GPG_TTY=$(tty)` to your profile.` do the following:
+
+`export GPG_TTY=$(tty)` or even better add it to your `.bashrc`
