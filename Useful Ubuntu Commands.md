@@ -59,7 +59,8 @@ PATH="/home/shamik/.local/bin:$PATH"
 ```sh
 rm -r <path of the folder>
 ```
-# if you get the error that the argument list is too long because of the number of files being too many then do the following
+### Error:`argument list is too long`
+This happens because of the number of files being too many so the following will work:
 ```sh
 find <path of the folder> -type f -exec rm {} +
 ```
