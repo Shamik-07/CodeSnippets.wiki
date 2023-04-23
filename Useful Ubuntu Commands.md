@@ -54,3 +54,12 @@ export PATH="/home/shamik/.local/bin:$PATH"
 # replace my username with yours in the command below
 PATH="/home/shamik/.local/bin:$PATH"
 ```
+
+## Delete Multiple files without removing the directory
+```sh
+rm -r <path of the folder>
+```
+# if you get the error that the argument list is too long because of the number of files being too many then do the following
+```sh
+find <path of the folder> -type f -exec rm {} +
+```
