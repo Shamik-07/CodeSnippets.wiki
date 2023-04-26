@@ -64,3 +64,14 @@ This happens because of the number of files being too many so the following will
 ```sh
 find <path of the folder> -type f -exec rm {} +
 ```
+
+## List all available disks
+```sh
+sudo lsblk
+```
+Generally `sda` will be the boot disk and if you have only one disk, which can be attached then it will be `sdb`. However, if you have multiple disks, which can be attached it will be autoincremented to `sdc`,`sdd`,... In case you detach and then re-attach the disk then the disk name will be autoincremented too e.g., for `sdb` it will become `sdc` as there's only one disk. 
+### To mount a particular disk
+```sh 
+sudo mkdir /mnt/disks/<name of your choice>
+sudo mount -o discard,defaults /dev/sdb /mnt/disks/<name of your choice>
+```
