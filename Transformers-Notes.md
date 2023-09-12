@@ -57,10 +57,10 @@ labels = batch["labels"]
 compute_metrics((preds.cpu().numpy(), labels.cpu().numpy()))
 ```
 
-
-
-
-
+# Retrieve Transformers env details
+```py
+transformers-cli env
+```
 
 
 
