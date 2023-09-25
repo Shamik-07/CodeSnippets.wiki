@@ -64,6 +64,7 @@ transformers-cli env
 
 
 
-
+# CLM
+Add:  in causal language modeling the inputs serve as labels too (just shifted by one element), and this data collator creates them on the fly during training so we don’t need to duplicate the input_ids.
 
 
