@@ -8,6 +8,7 @@
 For more details on [pass](https://www.passwordstore.org/)
 * `sudo apt install pass`
 * `export GCM_CREDENTIAL_STORE=gpg`
+or `git config --global credential.credentialStore gpg`
 
 
 * `gpg --gen-key`
