@@ -4,6 +4,8 @@
 * `sudo dpkg -i <path-to-package>`
 * `git-credential-manager configure`
 
+[Official Link for Credential Stores](https://github.com/git-ecosystem/git-credential-manager/blob/release/docs/credstores.md)
+
 ## Store Credentials in pass and initialise it as a git repository to track your saved passwords
 For more details on [pass](https://www.passwordstore.org/)
 * `sudo apt install pass`
