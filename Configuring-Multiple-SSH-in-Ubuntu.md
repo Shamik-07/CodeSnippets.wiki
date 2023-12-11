@@ -1,6 +1,6 @@
 # Configuring Multiple SSH in Ubuntu 20.04 for Github
 
-If you haven't generated SSH for Github and would like to know more about the same, please refer to this [guide](https://github.com/shamik-biswas-rft/CodeSnippets/wiki/Github-SSH-Config).
+If you haven't generated SSH for Github and would like to know more about the same, please refer to this [guide](https://github.com/Shamik-07/CodeSnippets/wiki/Github-SSH-Config).
 
 If you have multiple Github accounts, i.e. one for work and the other personal, then this guide is perfect for you. 
 The need to have multiple SSH keys arise, when you would want to use work repos for certain projects and personal repos for others. 
@@ -40,13 +40,13 @@ ssh -T work-github
 You will notice a similar output`Hi shamik-biswas-rft! You've successfully authenticated, but GitHub does not provide shell access.`
 
 ## Cloning with work ssh
-Normally if one would like to clone a repo, e.g. https://github.com/shamik-biswas-rft/CodeSnippets, through ssh:
-* `git clone git@github.com:shamik-biswas-rft/CodeSnippets.git`
+Normally if one would like to clone a repo, e.g. https://github.com/Shamik-07/CodeSnippets, through ssh:
+* `git clone git@github.com:Shamik-07/CodeSnippets.git`
 
 However, since this is a work repo and not accessible through personal Github account, it would be
-* `git clone work-github:shamik-biswas-rft/CodeSnippets.git`
+* `git clone work-github:Shamik-07/CodeSnippets.git`
 
 ### Difference between both commands
-*git clone ~~git@github.com~~:shamik-biswas-rft/CodeSnippets.git*\
-*git clone **work-github**:shamik-biswas-rft/CodeSnippets.git*\
+*git clone ~~git@github.com~~:Shamik-07/CodeSnippets.git*\
+*git clone **work-github**:Shamik-07/CodeSnippets.git*\
 The hostname **git@github.com** must be replaced by either of the hosts defined in the config file.
