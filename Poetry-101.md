@@ -148,7 +148,7 @@ If you don't use `add` and instead use `update`, then it will not update it.
 
 ## Adding Poetry to an existing project with requirements.txt
 1. Initialise the project with poetry with `poetry init` inside the directory of the project
-2. Initialise a venv using `poetry env use python3`. If it's any other python installed by [pyenv](https://github.com/Shamik-07/CodeSnippets/wiki/Pyenv) then `pyenv local <python version>` and then `poetry env use <python version>`, e.g. `pyenv local python3.9` & `poetry env use python3.9`
+2. Initialise a venv using `poetry env use python3`. If it's any other python installed by [pyenv](https://github.com/Shamik-07/CodeSnippets/wiki/Pyenv) then `pyenv local <python version>` and then `poetry env use <python version>`, e.g. `pyenv local 3.9.18` & `poetry env use python3.9`
 3. Add the requirements.txt with ```poetry add `cat requirements.txt` ``` with a `--dry-run` option first and then you can look at the output to check whether the current `requirements.txt` can be installed with the mentioned packages in them
 4. Generate a requirements.txt file after installing all the relevant packages in poetry with this `poetry export -o poetry_generated_requirements.txt --without-hashes`
 5. Step out of the poetry project directory otherwise it will install the packages in the active poetry venv
