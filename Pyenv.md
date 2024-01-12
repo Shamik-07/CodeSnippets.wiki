@@ -43,11 +43,15 @@ pyenv install -l
 ## Select a particular python version
 To select a Pyenv-installed Python as the version to use, run one of the following commands:
 
-`pyenv shell <version>` -- select just for current shell session
+`pyenv shell <version>` -- select specific python version just for current shell session
+
+`pyenv shell --unset` -- unsets the current python version for current shell session
 
 `pyenv shell` -- displays the current python version for current shell session
 
 `pyenv local <version>` -- automatically select whenever you are in the current directory (or its subdirectories)
+
+`pyenv local --unset` -- unsets the current python version for the current directory (or its subdirectories)
 
 `pyenv local` -- displays the current python version whenever you are in the current directory (or its subdirectories)
 
