@@ -24,6 +24,18 @@ pyenv update
 # pyenv install <python version>
 pyenv install miniconda3-3.7-4.12.0
 ```
+## Check what pyenv resolves a specific python version to
+```sh
+pyenv latest -k <python version>
+pyenv latest -k 3.8
+```
+
+## Install a latest python specific version
+```sh
+pyenv latest <python version>
+pyenv latest 3.8
+```
+
 ## List all available python versions
 ```sh
 pyenv install -l
