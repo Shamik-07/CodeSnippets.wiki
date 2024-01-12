@@ -71,7 +71,7 @@ This creates a new directory `my_poetry` which has the following structure. Noti
 The venv can be created only if you are in the poetry project directory as poetry requires `pyproject.toml` to create it.
 Once you are in the project directory, check for any venv by `poetry env list`, if you haven't created one before it shouldn't return anything.
 
-To create one simply type `poetry env use python3` this creates a venv for the project using the same python version, which was used to install poetry. 
+To create one simply type `poetry env use python3` this creates a venv for the project using the system python version, which was used to install poetry. 
 
 Now you can see the name of the venv with `poetry env list`. 
 #### Default poetry venv location
@@ -80,6 +80,13 @@ By default poetry will store all the venvs under `.cache/pypoetry/virtualenvs`. 
 **Note:** By default the venv created by poetry might not be available to VSCode interpreter, but the interpreter path retrieved by typing `poetry env info` can be added. 
 
 ![Vscode Interpreters](https://github.com/shamik-biswas-rft/CodeSnippets/blob/main/images/poetry/interpreters_vscode.png)
+
+### Creating a venv with specific python version
+```sh
+# poetry env use <python version or /full/path/to/python>
+poetry env use 3.8.0
+```
+
 ### Installing Project Specific Packages
 To add a package which the project requires.
 ```sh
