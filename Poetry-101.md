@@ -146,6 +146,13 @@ poetry install
 ```
 If you don't use `add` and instead use `update`, then it will not update it.
 
+## Activating environment
+1. `poetry env use python3 (creates an environment with system python and activates it)
+2. `poetry shell` (creates an environment with system python and activates it)
+
+## Deactivating environment
+`poetry env remove --all`
+
 ## Adding Poetry to an existing project with requirements.txt
 1. Initialise the project with poetry with `poetry init` inside the directory of the project
 2. Initialise a venv using `poetry env use python3`. If it's any other python installed by [pyenv](https://github.com/Shamik-07/CodeSnippets/wiki/Pyenv) then `pyenv local <python version>` and then `poetry env use <python version>`, e.g. `pyenv local 3.9.18` & `poetry env use python3.9`
