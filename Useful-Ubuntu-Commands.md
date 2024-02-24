@@ -75,3 +75,21 @@ Generally `sda` will be the boot disk and if you have only one disk, which can b
 sudo mkdir /mnt/disks/<name of your choice>
 sudo mount -o discard,defaults /dev/sdb /mnt/disks/<name of your choice>
 ```
+
+# Compress PDFs with Ghostscript
+[Adobe link](https://www.adobe.com/acrobat/hub/how-to-compress-pdf-in-linux.html)
+
+1. Install Ghostscript with the command sudo apt install ghostscript.
+2. Once installed, you can use this command to compress PDF file sizes:
+```sh
+gs -sDEVICE=pdfwrite -dCompatibilityLevel=1.4 -
+dPDFSETTINGS=/screen -dNOPAUSE -dQUIET -dBATCH -
+sOutputFile=output.pdf input.pdf
+```
+3. In the command, replace output.pdf and input.pdf with your chosen filenames. The `dPDFSETTINGS` is where you’ll choose the file size.
+Change the suffix `=/screen` to suit your needs:
+* `-dPDFSETTINGS=/screen` — Low quality and small size at 72dpi.
+* `-dPDFSETTINGS=/ebook` — Slightly better quality but also a larger file size at 150dpi.
+* `-dPDFSETTINGS=/prepress` — High quality and large size at 300 dpi.
+* `-dPDFSETTINGS=/default` — System chooses the best output, which can create larger PDF files.
+4. Once you input your preferences, simply run the command. Your new compressed PDF will be saved in the same folder as the original.
