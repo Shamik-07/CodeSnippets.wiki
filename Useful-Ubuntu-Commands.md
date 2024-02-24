@@ -79,7 +79,7 @@ sudo mount -o discard,defaults /dev/sdb /mnt/disks/<name of your choice>
 # Compress PDFs with Ghostscript
 [Adobe link](https://www.adobe.com/acrobat/hub/how-to-compress-pdf-in-linux.html)
 
-1. Install Ghostscript with the command sudo apt install ghostscript.
+1. Install Ghostscript with the command `sudo apt install ghostscript`.
 2. Once installed, you can use this command to compress PDF file sizes:
 ```sh
 gs -sDEVICE=pdfwrite -dCompatibilityLevel=1.4 -
