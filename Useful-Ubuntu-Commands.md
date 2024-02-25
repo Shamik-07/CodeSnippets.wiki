@@ -93,3 +93,8 @@ Change the suffix `=/screen` to suit your needs:
 * `-dPDFSETTINGS=/prepress` — High quality and large size at 300 dpi.
 * `-dPDFSETTINGS=/default` — System chooses the best output, which can create larger PDF files.
 4. Once you input your preferences, simply run the command. Your new compressed PDF will be saved in the same folder as the original.
+
+# Find a piece of text within multiple pdfs without opening them
+```sh
+find ./ -name '*.pdf' -exec sh -c 'pdftotext "{}" - | grep --with-filename --label="{}" --color "pattern"' \;
+```
