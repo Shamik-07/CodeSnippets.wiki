@@ -82,9 +82,7 @@ sudo mount -o discard,defaults /dev/sdb /mnt/disks/<name of your choice>
 1. Install Ghostscript with the command `sudo apt install ghostscript`.
 2. Once installed, you can use this command to compress PDF file sizes:
 ```sh
-gs -sDEVICE=pdfwrite -dCompatibilityLevel=1.4 -
-dPDFSETTINGS=/screen -dNOPAUSE -dQUIET -dBATCH -
-sOutputFile=output.pdf input.pdf
+gs -sDEVICE=pdfwrite -dCompatibilityLevel=1.4 -dPDFSETTINGS=/screen -dNOPAUSE -dQUIET -dBATCH -sOutputFile=output.pdf input.pdf
 ```
 3. In the command, replace output.pdf and input.pdf with your chosen filenames. The `dPDFSETTINGS` is where you’ll choose the file size.
 Change the suffix `=/screen` to suit your needs:
