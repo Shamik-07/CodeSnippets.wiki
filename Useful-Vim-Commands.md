@@ -21,6 +21,15 @@ Execute the following in your bash
 ## Copy the entire line of the cursor
 `yy`
 
+## Delete an entire line
+`dd`
+
+## Delete a single word
+`dw`
+
+## Delete a single character
+`x`
+
 ## To copy to system clipboard
 1. Command Mode
 2. Select the relevant text with cursor
