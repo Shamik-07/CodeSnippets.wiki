@@ -27,6 +27,9 @@ Execute the following in your bash
 ## Delete a single word
 `dw`
 
+## Delete the word on which the cursor is on
+`daw`
+
 ## Delete a single character
 `x`
 
