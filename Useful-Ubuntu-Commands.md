@@ -64,6 +64,80 @@ This happens because of the number of files being too many so the following will
 ```sh
 find <path of the folder> -type f -exec rm {} +
 ```
+## Finding files with a specific file extension
+```sh
+find <path to dir> -type f ! \( -name "<file extension>" -o -name "<file extension>" \)
+# find ./testing_metrics/ -type f ! \( -name "*.csv" -o -name "*.parquet" \) 
+```
+## Finding files with a specific file extension and deleting the files
+```sh
+find <path to dir> -type f ! \( -name "<file extension>" -o -name "<file extension>" \) -delete
+# find ./testing_metrics/ -type f ! \( -name "*.csv" -o -name "*.parquet" \) -delete
+```
+
+## Zip a folder
+```sh
+zip –rj <zipped folder path> <path to the folder>
+```
+### Adding new files to the zipped folder
+```sh
+zip –rju <zipped folder path> <path to the folder>
+```
+
+### Zip a set of files
+```sh
+zip <zipped folder path> <file1> <file2> <file3> <file4>
+```
+### Unzip file to current directory 
+```sh
+unzip <file name>
+```
+### Unzip file to a specific directory 
+```sh
+unzip <file name> -d <path to the directory>
+```
+### List all files in a zipped folder
+```sh
+unzip –Z <folder name>
+```
+## Tar a dir
+```sh
+tar -cvzf <path/where/to/save/the/zipped.tar.gz> <path to dir>
+# tar -cvzf roberta-large-iter2-v2.tar.gz roberta-large-iter2-V2/
+```
+
+### Tar a given folder without it's absolute path; don't forget the "." at the end to specify the cd
+```sh
+tar –cvzf <path/where/to/save/the/zipped.tar.gz> -C <folder/path/> . 
+# tar -cvzf Data/FS\ Data/original_models_threshold_analysis.tar.gz -C Data/FS\ Data/threshold_analysis/ .
+```
+### Tar a given file without it's absolute path
+```sh
+tar -cvzf <path/where/to/save/the/zipped.tar.gz> -C <file path>
+# tar -cvzf Repos/iTOP-semantic-apply-model/notebooks/Concepts_Filtered_df.tar.gz -C ~/Repos/iTOP-semantic-apply-model/notebooks/ Concepts_Filtered_df.csv
+```
+### Tar a given file without it's absolute path with bzip compression instead of gzip
+It compresses the file even more than gzip.
+```sh
+tar -cjvf <path/where/to/save/the/zipped.tar.bz2> -C <file path>
+# tar -cjvf ~/Repos/iTOP-semantic-apply-model/notebooks/final_df.tar.bz2 -C ~/Repos/iTOP-semantic-apply-model/notebooks/ final_df.csv
+```
+### Untar a tar.gz
+```sh
+tar -xvzf <tar file> -C <path to extract>
+# tar -xvzf roberta-large-iter2-v2.tar.gz -C roberta-large-iter2-V2/
+```
+
+## Downloading a file to a specific folder
+```sh
+wget -P </path/to/directory> <http://example.com/path/to/file>
+```
+
+## Changing Ownership of a file
+```sh
+sudo chown <owner>:<group> <filepath> 
+# sudo chown shamik:shamik abc.txt
+```
 
 ## List all available disks
 ```sh

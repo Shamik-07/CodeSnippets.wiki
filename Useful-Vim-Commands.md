@@ -9,6 +9,15 @@ Execute the following in your bash
 2. Edit - press `i`
 3. View - press v
 
+## Moving cursor to the beginning of the line 
+`^` 
+
+## Moving cursor to the end of the line 
+`$`
+
+## Appending at the cursor location 
+`a` 
+
 ## To select a text
 `v`
 
@@ -21,6 +30,13 @@ Execute the following in your bash
 ## Copy the entire line of the cursor
 `yy`
 
+## copy everything right of the cursor 
+`y$` 
+
+## copy everything left of the cursor 
+`y^` 
+ 
+
 ## Delete an entire line
 `dd`
 
@@ -32,6 +48,12 @@ Execute the following in your bash
 
 ## Delete a single character
 `x`
+
+## Undo(command mode) 
+`u`
+
+## Redo(command mode) 
+`Ctrl + r`
 
 ## To copy to system clipboard
 1. Command Mode

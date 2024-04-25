@@ -122,3 +122,12 @@ sudo get install -y powershell
 
 pwsh 
 ```
+
+# VScode specific commands
+## VS Code Server for WSL closed unexpectedly
+```sh
+mv ~/.vscode-server ~/.vscode-server-bkup
+# Restart VScode in WSL 
+rm -rf ~/.vscode-server/extensions/ 
+mv ~/.vscode-server-bkup/extensions/ ~/.vscode-server/extensions/
+```
