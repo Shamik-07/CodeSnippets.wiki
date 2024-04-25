@@ -122,4 +122,5 @@ sudo get install -y powershell
 
 pwsh 
 ```
- 
+
+trial
