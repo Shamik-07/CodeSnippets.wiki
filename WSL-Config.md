@@ -51,3 +51,75 @@ Upon successful configuration one can check the custom resources by typing `htop
 The above **wsl.conf** instructions are [here](https://docs.microsoft.com/en-us/windows/wsl/wsl-config#wslconf)
 
 The **wsl.conf** file gives one the ability to configure a lot of setting and more details can be found [here](https://docs.microsoft.com/en-us/windows/wsl/wsl-config#configuration-settings-for-wslconf)
+
+# Commands
+
+## Re-installing default SSL certificates 
+`sudo dpkg-reconfigure ca-certificates`
+
+## Check cpu stat 
+`lscpu`
+ 
+
+## Check for all WSL releases 
+`wsl -l -o`
+
+## Check for all WSL installed  
+`wsl –l -v`
+
+## Install wsl from powershell
+`wsl --install -d <distribution name>`
+
+## Delete a distribution  
+`wsl --unregister <distribution name>`
+
+## Always login as root 
+`ubuntu config --default-user root`
+
+### Change it back to user 
+`ubuntu config --default-user <username>`
+
+## Switch to root user 
+`su -`
+
+## Setting a default WSL  
+`wsl -s Ubuntu-20.04`
+
+## Checking the Ubuntu release  
+`lsb_release –a`
+
+## Checking WSL memory consumption  
+`free -h`
+
+## Releasing cache memeory
+`sudo sh -c "echo 3 > /proc/sys/vm/drop_caches"`
+
+If the above doesn't work
+
+
+* STEP 1 
+- `alias drop_cache="sudo sh -c \"echo 3 >'/proc/sys/vm/drop_caches' && swapoff -a && swapon -a && printf '\n%s\n' 'Ram-cache and Swap Cleared'\""`
+* STEP 2 
+- `source ~/.bashrc`
+* STEP 3 
+- `drop_cache`
+
+## Install Powershell in Ubuntu 
+```sh
+sudo apt update 
+
+sudo apt install -y wget apt-transport-https software-properties-common 
+
+wget -q https://packages.microsoft.com/config/ubuntu/$VERSION_ID/packages-microsoft-prod.deb 
+
+sudo dpkg -i packages-microsoft-prod.deb 
+
+rm packages-microsoft-prod.deb 
+
+sudo apt update 
+
+sudo get install -y powershell 
+
+pwsh 
+```
+ 
