@@ -128,3 +128,30 @@ pipenv requirements --dev > requirements_w_dev.txt
 ```sh
 pipenv requirements --dev-only > requirements_only_dev.txt
 ```
+## Commands Usage
+https://pipenv.pypa.io/en/latest/commands.html
+
+### Syncing
+```sh
+pipenv sync #installs dependencies from the Pipfile.lock without altering it
+```
+### Locking 
+```sh
+pipenv lock #updates all dependencies in Pipfile.lock
+```
+### Updating a package along with the environment
+```sh
+pipenv update <package> #updates the lock of a specified dependency and sub-dependencies
+```
+### Updating a package along without the environment
+```sh
+pipenv upgrade <package> #updates the lock of a specified dependency without modifying the environment.
+```
+### Activating an environment
+```sh
+pipenv shell #spawns a shell with the virtual environment activated
+```
+### Showing Package Dependency graph
+```sh
+pipenv graph #shows a dependency graph.
+```
