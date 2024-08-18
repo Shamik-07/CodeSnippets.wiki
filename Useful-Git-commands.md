@@ -200,3 +200,28 @@ git rm .gitattributes
 git reset . 
 git checkout .
 ```
+
+## Git Submodules
+When one needs to add another repo to the existing repo without copy pasting code. 
+
+### Adding submodule
+Navigate to the repo where you want to add the submodule and clone the repo that you want to add as a submodule by executing:
+```sh
+git submodule add <remote url> <optional: folder name of your choice>
+git pull --recurse-submodules
+# e.g. git submodule add personal-github:Shamik-07/nn-zero-to-hero.git
+# if the folder name isn't given then a folder is created automatically as per the repo
+```
+Once added, **commit** and **push** the changes to the remote.
+### Initialise submodule
+To setup the necessary configurations for the submodule, navigate inside the submodule directory and execute:
+```sh
+git submodule init
+```
+### Updating a submodule
+To fetch the updates of the submodule, navigate inside the submodule directory and execute:
+```sh
+git submodule update
+```
+### Making changes to the submodule
+If one makes changes to the files in the submodules, then one needs to **add, commit** and **push** the changes to the remote.
