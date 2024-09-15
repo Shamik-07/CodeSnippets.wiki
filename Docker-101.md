@@ -164,3 +164,33 @@ ENV VIRTUAL_ENV "/venv"
 RUN python -m venv $VIRTUAL_ENV 
 ENV PATH "$VIRTUAL_ENV/bin:$PATH" 
 ```
+
+## Cleaning up docker files
+### Remove everything
+```sh
+docker system prune -a --volumes -f
+```
+### Stop and remove all containers
+```sh
+docker rm -vf $(docker ps -aq)
+```
+### Remove all images
+```sh
+docker rmi -f $(docker images -aq)
+```
+
+### Remove all volumes
+```sh
+docker volume prune -f
+```
+
+### Remove all networks
+```sh
+docker network prune -f
+```
+
+### Clear all build cache
+```sh
+docker builder prune -f
+```
+
