@@ -225,3 +225,41 @@ git submodule update
 ```
 ### Making changes to the submodule
 If one makes changes to the files in the submodules, then one needs to **add, commit** and **push** the changes to the remote.
+
+## Git Worktrees
+https://git-scm.com/docs/git-worktree
+### Creating a worktree
+```sh
+git worktree add <path> <branch>
+```
+
+- `<path>`: The directory where the new worktree will be created.
+- `<branch>`: The branch you want to check out in the new worktree.
+For example, to create a worktree for a new feature branch:
+```sh
+git worktree add ../feature-x feature-x
+```
+
+### Listing Worktrees
+To see all the worktrees associated with your repository, use:
+```sh
+git worktree list
+```
+
+### Switching Between Worktrees
+Navigate to the directory of the worktree you want to switch to:
+```sh
+cd ../feature-x
+```
+
+### Removing a Worktree
+When you’re done with a worktree, you can remove it with:
+```sh
+git worktree remove <path>
+```
+For example:
+```sh
+git worktree remove ../feature-x
+```
+
+
