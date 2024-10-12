@@ -25,7 +25,36 @@ A single `test` directory can have several conftest.py inside sub-directories an
 
 For our example, creating a single conftest.py and including all fixtures in them works as good as creating a separate fixture inside the relevant test file. Refer [here](https://github.com/shamik-biswas-rft/CodeSnippets/blob/main/pytest/tests/conftest.py) for the `conftest.py` file.
 ### Safely setting up and tearing down fixture
-In the `conftest.py`, refer [here](https://github.com/shamik-biswas-rft/CodeSnippets/blob/main/pytest/tests/conftest.py), the fixtures are being set up before the relevant tests and being torn down accordingly too. Notice that each fixture is changing a single state, for instance. the `input_value` fixture is creating an input and yielding the input and deleting the input after the function has used it. Irrespective of the test failing the fixture is tearing down the state. This is different from a `return` statement and is the prefered way to safely set up and tear down a fixture even if there are exceptions. More on this [here](https://docs.pytest.org/en/stable/how-to/fixtures.html#yield-fixtures-recommended). 
+In the `conftest.py`, refer [here](https://github.com/shamik-biswas-rft/CodeSnippets/blob/main/pytest/tests/conftest.py), the fixtures are being set up before the relevant tests and being torn down accordingly too. Notice that each fixture is changing a single state, for instance. the `input_value` fixture is creating an input and yielding the input and deleting the input after the function has used it. Irrespective of the test failing the fixture is tearing down the state. This is different from a `return` statement and is the prefered way to safely set up and tear down a fixture even if there are exceptions. More on this [here](https://docs.pytest.org/en/stable/how-to/fixtures.html#yield-fixtures-recommended).
+
+### Using built-in pytest fixtures
+#### tmp_path
+This is a built-in pytest fixture that provides a temporary directory unique to each test function invocation as a Posix path. It is automatically available to any test or fixture that requests it as an argument.
+```python
+def test_a(tmp_path):
+    assert isinstance(tmp_path.as_posix(), str)
+```
+
+#### monkeypatch
+This is another built-in pytest fixture that allows you to safely set and restore attributes, dictionaries, and environment variables. It is also automatically available to any test or fixture that requests it as an argument.
+```python
+@pytest.fixture(autouse=True)
+def tmp_homedir(self, tmp_path, monkeypatch):
+    monkeypatch.setenv("HOME", str(tmp_path))
+    return tmp_path
+
+def test_a(self, tmp_homedir):
+    assert not list(tmp_homedir.iterdir())
+```
+- `@pytest.fixture(autouse=True)`: This decorator marks the method as a fixture that will be automatically used by all tests in the class.
+- `monkeypatch`: Another built-in pytest fixture that allows you to modify objects, dictionaries, and environment variables temporarily.
+- `monkeypatch.setenv("HOME", str(tmp_path))`: Sets the HOME environment variable to the path of the temporary directory.
+- `test_a(self, tmp_homedir)`: A test method that takes tmp_homedir as an argument.
+- `tmp_homedir`: The fixture defined earlier, providing the temporary home directory path.
+- `assert not list(tmp_homedir.iterdir())`: Asserts that the temporary home directory is empty.
+
+For a more detailed code refer [here](https://github.com/Shamik-07/CodeSnippets/blob/main/pytest/tests/test_monkeypatch.py).
+
 
 ## Using pytest markers
 Pytest markers are used to select, skip, set any metadata to the tests. If custom markers aren't configured in a pytest configuration file, refer [here](#working-with-pytestini) for creating a pytest configuration file, then it will throw up warnings.
@@ -111,6 +140,20 @@ pytest test_mod.py::test_func
 ```sh
 pytest test_mod.py::TestClass::test_method
 ```
+
+## Running pytest in jupyter notebook
+```python
+import ipytest
+ipytest.autoconfig()
+```
+Execute a cell containing the tests in a different cell.
+```python
+%%ipytest
+
+def test_a():
+    assert True
+```
+
 
 # Include mock tests
 https://realpython.com/python-mock-library/#what-is-mocking
