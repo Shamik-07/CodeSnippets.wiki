@@ -11,6 +11,7 @@ or
 ```sh
 git config --global user.email "shamik@jamba.com" 
 git config --global user.name "Shamik" 
+git config --global push.autoSetupRemote true
 git config –l
 ```
 
@@ -262,4 +263,7 @@ For example:
 git worktree remove ../feature-x
 ```
 
+## Signing Commits 
+Check out this to set up GPG for signing commits
 
+https://docs.github.com/en/authentication/managing-commit-signature-verification
