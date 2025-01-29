@@ -85,5 +85,8 @@ General pattern`:[range]s/{pattern}/{string}/[flags]`. E.g. search in the entire
 ## To quit with saving changes
 `:wq`
 
+## To quit quickly saving changes
+`:x` + `enter`
+
 ## To just quit
 `q`
