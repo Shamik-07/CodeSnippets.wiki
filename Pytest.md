@@ -232,6 +232,12 @@ pytest testing/
 pytest test_mod.py::test_func
 ```
 
+### To run two or more specific tests within a module
+
+```sh
+pytest test_mod.py -k "test_func or test_two"
+```
+
 ### Another example specifying a test method nested inside a test class
 
 ```sh
