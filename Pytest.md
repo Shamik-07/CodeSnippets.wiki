@@ -245,13 +245,24 @@ pytest test_mod.py::TestClass::test_method
 ```
 
 ## Running pytest parallelly
-### Install pytest-xdist plugin
+### Install `pytest-xdist` plugin
 ```sh
 pip install pytest-xdist
 ```
 ```py
 pytest test_mod.py -n {any number of cores or `auto` for all cores} 
 ```
+
+## Run pytest with coverage
+### Install `pytest-cov` plugin
+```sh
+pip install pytest-cov
+```
+```py
+pytest --cov={source dir for tests} --cov-report=html
+```
+This will create a coverage html report under `htmlcov`, where `index.html` contains the coverage report.
+
 
 ## Running pytest in jupyter notebook
 
