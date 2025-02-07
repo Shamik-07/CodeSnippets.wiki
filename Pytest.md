@@ -244,6 +244,15 @@ pytest test_mod.py -k "test_func or test_two"
 pytest test_mod.py::TestClass::test_method
 ```
 
+## Running pytest parallelly
+### Install pytest-xdist plugin
+```sh
+pip install pytest-xdist
+```
+```py
+pytest test_mod.py -n {any number of cores or `auto` for all cores} 
+```
+
 ## Running pytest in jupyter notebook
 
 ```python
