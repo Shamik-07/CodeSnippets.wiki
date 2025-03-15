@@ -194,3 +194,5 @@ docker network prune -f
 docker builder prune -f
 ```
 
+## Docker example files
+https://github.com/ArjanCodes/examples/tree/main/2025/efficient-python-dockerfile
