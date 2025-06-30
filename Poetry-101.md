@@ -1,3 +1,6 @@
+<span style="color:red"> FORGET POETRY USE [UV](https://docs.astral.sh/uv/getting-started/installation/) INSTEAD </span>
+
+
 # Package Dependency Management with Poetry
 [Official Poetry Website](https://python-poetry.org/docs/)
 
