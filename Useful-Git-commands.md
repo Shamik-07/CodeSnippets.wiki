@@ -267,3 +267,14 @@ git worktree remove ../feature-x
 Check out this to set up GPG for signing commits
 
 https://docs.github.com/en/authentication/managing-commit-signature-verification
+
+## Create git command aliases
+for `push --force-with-lease`
+```sh
+git config --global alias.fp "push --force-with-lease"
+```
+
+list all custom aliases
+```sh
+git config --get-regexp alias
+```
