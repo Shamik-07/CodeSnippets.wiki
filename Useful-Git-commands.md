@@ -11,7 +11,7 @@ or
 ## Configuring global config
 
 ```sh
-git config --global user.email "shamik@jamba.com" 
+git config --global user.email "39588365+Shamik-07@users.noreply.github.com" 
 git config --global user.name "Shamik" 
 git config --global push.autoSetupRemote true
 git config –l
